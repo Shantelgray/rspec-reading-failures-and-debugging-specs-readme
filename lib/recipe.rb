@@ -1,3 +1,5 @@
+require 'pry'
+
 class Recipe
   attr_reader :name, :ingredients
 
@@ -16,5 +18,13 @@ class Recipe
 
   def ingredient_names
     @ingredients.map(&:name)
+  end
+
+  def gluten_free?
+    !@ingredients.any? { |i| i.name == "Flour" }
+  end
+
+  def remove_ingredient(ingredient)
+    @ingredients.delete(ingredient)
   end
 end

@@ -1,6 +1,6 @@
 RSpec.describe 'Debugging Example' do
   it 'has a bug to fix (will fail)' do
-    expect(2 * 2).to eq(5) # This will fail
+    expect(2 + 3).to eq(5) # This will fail
   end
 
   it 'raises a NoMethodError (will fail)' do
@@ -14,7 +14,7 @@ RSpec.describe 'Debugging Example' do
   end
 
   it 'raises a TypeError (will fail)' do
-    expect { "hi" + 2 }.not_to raise_error # This will fail
+    expect { "hi" + "world" }.not_to raise_error # This will fail
   end
 
   it 'fails with wrong matcher (will fail)' do
@@ -27,7 +27,7 @@ RSpec.describe 'Debugging Example' do
 
   it 'is a pending spec for students to fix' do
     pending('Fix this spec!')
-    expect(10 / 2).to eq(3) # This will fail
+    expect(10 / 2).to eq(5) # This will fail
   end
 
   xit 'is a skipped spec (students can unskip and debug)' do

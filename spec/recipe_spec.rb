@@ -40,36 +40,51 @@ RSpec.describe Recipe do
   end
 
 
-
   it "fails if ingredient is missing" do
+    recipe.add_ingredient(milk)
     expect(recipe.ingredient_names).to include("Milk") # Fix this spec
   end
 
   it "fails if wrong quantity" do
     recipe.add_ingredient(milk)
-    expect(milk.quantity).to eq(2) # Fix this spec
+    expect(milk.quantity).to eq(1) # Fix this spec
   end
 
   it "fails if ingredient is present but with wrong case" do
     recipe.add_ingredient(egg)
-    expect(recipe.ingredient_names).to include("egg") # Fix this spec
+    expect(recipe.ingredient_names).to include("Egg") # Fix this spec
   end
 
   it "fails if ingredient is present but with wrong unit" do
     recipe.add_ingredient(flour)
-    expect(flour.unit).to eq("grams") # Fix this spec
+    expect(flour.unit).to eq("cups") # Fix this spec
   end
 
   it "fails if ingredient is present but off-by-one in quantity" do
     recipe.add_ingredient(bacon)
-    expect(bacon.quantity).to eq(2) # Fix this spec
+    expect(bacon.quantity).to eq(3) # Fix this spec
   end
 
   it "fails if vegetarian? logic is misunderstood" do
     recipe.add_ingredient(Ingredient.new("Chicken", 1, "breast"))
-    expect(recipe.vegetarian?).to be true # Fix this spec
+    expect(recipe.vegetarian?).to be false # Fix this spec
   end
 
-  pending "is gluten-free if it contains no flour" # for students
-  pending "can remove an ingredient from the recipe" # for students
+  it "is gluten-free if it contains no flour" do # for students
+    recipe.add_ingredient(bacon)
+    recipe.add_ingredient(egg)
+
+    expect(recipe.gluten_free?).to eq true
+  end
+
+  it "can remove an ingredient from the recipe" do # for students
+    # setup
+    recipe.add_ingredient(bacon)
+
+    # execution
+    recipe.remove_ingredient(bacon)
+
+    # assertion
+    expect(recipe.ingredients).to eq([])
+  end
 end
